@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nila ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#fff5f8;
+  font-family:'Poppins', sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Sections */
+section{
+  min-height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:40px;
+}
+section.active{
+  display:flex;
+}
+
+/* Text */
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:42px;
+  color:#ff4d6d;
+}
+p{
+  font-size:20px;
+  max-width:680px;
+  line-height:1.6;
+}
+
+/* Button */
+button{
+  margin-top:40px;
+  padding:14px 32px;
+  font-size:18px;
+  border-radius:30px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+/* Cursor */
+.cursor::after{
+  content:"|";
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+
+/* 💖 Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatHeart 6s linear infinite;
+  opacity:0.8;
+}
+@keyframes floatHeart{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-120vh) scale(1.4);opacity:0;}
+}
+
+/* Cake */
+.cake{
+  font-size:60px;
+  margin:20px 0;
+}
+.counter{
+  margin-top:20px;
+  font-size:18px;
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 💖 SECTIONS -->
+
+<!-- SECTION 1 -->
+<section id="s1" class="active">
+  <h1 class="cursor" id="t1"></h1>
+  <p class="cursor" id="t2"></p>
+  <button onclick="next(2)">Tap here 💌</button>
+</section>
+
+<!-- SECTION 2 -->
+<section id="s2">
+  <p class="cursor" id="t3"></p>
+  <button onclick="next(3)">Next ➜</button>
+</section>
+
+<!-- SECTION 3 -->
+<section id="s3">
+  <p class="cursor" id="t4"></p>
+  <button onclick="next(4)">One last thing 🎂</button>
+</section>
+
+<!-- SECTION 4 -->
+<section id="s4">
+  <h1>Happy Birthday, Nila ❤️</h1>
+  <div class="cake">🎂🕯️🕯️</div>
+
+  <p>
+    So this is your <b>22nd birthday</b>,<br>
+    and your <b>third birthday with me</b> 🤍<br><br>
+
+    We’ve grown, we’ve changed,<br>
+    and right now… we’re comfortable in the most beautiful way.<br><br>
+
+    I love the way you care for me.<br>
+    I love the way you are.<br>
+    I love us.
+  </p>
+
+  <div class="counter">
+    We’ve been together for <b>736 days</b> 💫
+  </div>
+
+  <p style="margin-top:30px;">
+    I’ll take care of you.<br>
+    Always.
+  </p>
+</section>
+
+<script>
+/* 🎵 MUSIC START ON FIRST CLICK */
+const bgm = document.getElementById("bgm");
+let musicStarted = false;
+document.addEventListener("click",()=>{
+  if(!musicStarted){
+    bgm.play();
+    musicStarted = true;
+  }
+},{once:true});
+
+/* SECTION NAV + 📳 VIBRATION */
+function next(n){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+
+  if(n===4 && navigator.vibrate){
+    navigator.vibrate([200,100,200]);
+  }
+}
+
+/* ⌨️ FAST TYPING */
+function type(id,text,speed){
+  let i=0;
+  const el=document.getElementById(id);
+  el.innerHTML="";
+  const timer=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length) clearInterval(timer);
+  },speed);
+}
+
+type("t1","Hey you 🌸",40);
+setTimeout(()=>type("t2","I made something… just for you",35),500);
+setTimeout(()=>type("t3","You’re cute 😌 You’re annoying 😆 But with you, I feel safe 🤍",30),1200);
+setTimeout(()=>type("t4","This is your 3rd birthday with me. You’re 22 now. And I’m really grateful for us.",32),2300);
+
+/* 💖 FLOATING HEARTS */
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
